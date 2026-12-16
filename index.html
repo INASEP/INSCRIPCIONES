@@ -134,6 +134,28 @@ header .wrap.creds{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.5
 .contact{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}
 footer .legal{margin:0 auto 1rem;max-width:40rem;color:var(--tx2)}footer .legal b{color:var(--gold2)}
 @media(max-width:380px){.logo{width:48px;height:48px;border-radius:14px}.logo .mono{width:28px;height:28px}.brand{gap:.6rem}.brand .bt b{font-size:1.4rem;letter-spacing:.03em}.brand .bt small{font-size:12px}.hlink.wa{padding:.55rem .85rem;font-size:14px}header .wrap.hd{gap:.6rem}.topbar a{font-size:12.5px}}
+
+/* ===== v3 tarjetas con presencia ===== */
+.fact,.card,.ic,.oc,.ct,details{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 55%),var(--s1);border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 38px -22px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.1) inset,0 0 0 1px rgba(0,0,0,.25)}
+.fact,.card,.ic,.oc,.ct{position:relative;overflow:hidden}
+.fact::before,.card::before,.oc::before,.ct::before{content:'';position:absolute;left:14%;right:14%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(230,207,157,.8),transparent)}
+.ic::before{content:'';position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(110,231,164,.85),transparent)}
+.fact{border-radius:18px}
+.fact b{text-shadow:0 2px 14px rgba(110,231,164,.18)}
+.facts .fact.dead{border-color:rgba(230,207,157,.7);box-shadow:0 22px 46px -22px rgba(230,207,157,.7),0 0 0 1px rgba(230,207,157,.12),inset 0 1px 0 rgba(255,255,255,.12)}
+.card{border-color:rgba(255,255,255,.18);background:linear-gradient(160deg,rgba(230,207,157,.09),rgba(255,255,255,.01) 50%),var(--s1)}
+.card h3{display:flex;align-items:center;gap:.6rem}.card h3::before{content:'';width:4px;height:1.1em;border-radius:3px;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.step i{box-shadow:0 0 0 1px rgba(110,231,164,.45),0 6px 16px -6px rgba(46,204,113,.7);background:linear-gradient(160deg,rgba(46,204,113,.3),rgba(46,204,113,.1))}
+.ic{background:linear-gradient(165deg,rgba(110,231,164,.1),rgba(255,255,255,.01) 45%),linear-gradient(165deg,var(--s2),var(--s1));border-color:rgba(255,255,255,.17)}
+.ic .ib{background:linear-gradient(150deg,rgba(46,204,113,.28),rgba(46,204,113,.08));border:1px solid rgba(110,231,164,.35);box-shadow:0 10px 22px -10px rgba(46,204,113,.7)}
+.ic.big{background:linear-gradient(150deg,#1a5e3a,#10301f 55%,var(--s1));border-color:rgba(110,231,164,.55);box-shadow:0 26px 54px -24px rgba(46,204,113,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+.ic:hover,.oc:hover,.ct:hover{border-color:rgba(110,231,164,.7);box-shadow:0 28px 56px -24px rgba(46,204,113,.6),inset 0 1px 0 rgba(255,255,255,.14)}
+.ct{transition:transform .2s,border-color .2s,box-shadow .2s}.ct:hover{transform:translateY(-3px)}
+.oc{background:linear-gradient(160deg,rgba(230,207,157,.1),rgba(255,255,255,.01) 55%),var(--s1)}
+.oc em{background:rgba(230,207,157,.14);padding:.2rem .6rem;border-radius:99px}
+details{border-color:rgba(255,255,255,.15)}details[open]{border-color:rgba(110,231,164,.45);box-shadow:0 18px 38px -22px rgba(46,204,113,.45)}
+.seat{box-shadow:0 34px 90px -28px rgba(46,204,113,.5),0 0 0 1px rgba(255,255,255,.05)}
+@media(prefers-reduced-motion:no-preference){.facts .fact.dead{animation:gl 4.5s ease-in-out infinite}@keyframes gl{50%{box-shadow:0 22px 54px -18px rgba(230,207,157,.95),0 0 0 1px rgba(230,207,157,.3),inset 0 1px 0 rgba(255,255,255,.12)}}}
 </style></head>
 <body>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -223,10 +245,10 @@ footer .legal{margin:0 auto 1rem;max-width:40rem;color:var(--tx2)}footer .legal 
   <div class="admin" id="adm">
     <form id="lock" onsubmit="login();return false"><label>Correo</label><input type="email" id="ae" name="email" autocomplete="username"><label>Contraseña</label><input type="password" id="ap" name="password" autocomplete="current-password"><p id="aerr" style="color:var(--red);font-size:14px"></p><button type="submit">Ingresar</button></form>
     <div id="edit" hidden>
-      <label>Cupos disponibles</label><input type="number" id="e-cupos" min="0"><label>Total de cupos</label><input type="number" id="e-total" min="1">
+      <p style="font-size:13px;color:var(--tx2)">Los campos muestran lo último guardado. Solo se actualiza lo que cambies; lo demás se mantiene. Para borrar un texto escribe un guion (-).</p><label>Cupos disponibles</label><input type="number" id="e-cupos" min="0"><label>Total de cupos</label><input type="number" id="e-total" min="1">
       <label>Título</label><input id="e-title"><label>Subtítulo</label><input id="e-sub">
-      <label>Fecha de inicio (activa cuenta regresiva)</label><input id="e-fecha" placeholder="Ej: 7 de diciembre de 2026"><label>Inscripciones hasta</label><input id="e-insc" placeholder="Ej: 3 de diciembre de 2026">
-      <label>Horario (separa bloques con "/")</label><input id="e-horario" placeholder="Ej: 09:00 – 17:00 hrs / sábados"><label>Duración</label><input id="e-duracion"><label>Precio</label><input id="e-precio">
+      <label>Fecha de inicio (activa cuenta regresiva)</label><input id="e-fecha"><label>Inscripciones hasta (fecha)</label><input id="e-insc"><label>Hora de cierre (vacío = se mantiene la guardada)</label><input type="time" id="e-hora"><button class="out" type="button" onclick="clearHora()" style="margin-top:.5rem">Quitar hora de cierre (cierra a las 23:59)</button>
+      <label>Horario (separa bloques con "/")</label><input id="e-horario"><label>Duración</label><input id="e-duracion"><label>Precio</label><input id="e-precio">
       <button onclick="save()">Guardar y publicar</button><button class="out" onclick="auth.signOut()">Cerrar sesión</button>
     </div>
   </div>
@@ -240,15 +262,19 @@ footer .legal{margin:0 auto 1rem;max-width:40rem;color:var(--tx2)}footer .legal 
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script>
 var WA='56944061866',MAP='https://www.google.com/maps?q=-33.0473734,-71.445284',LUGAR='Anibal Pinto 875, Quilpué';
-var D={cupos:null,total:null,title:'Curso Guardias de Seguridad Privada',sub:'Habilitación OS10 · Clases 100% presenciales · Inscripción online o en el instituto',fecha:'Por confirmar',inscripciones:'',horario:'Por confirmar',duracion:'Por confirmar',precio:'Consultar'};
+var D={cupos:null,total:null,title:'Curso Guardias de Seguridad Privada',sub:'Habilitación OS10 · Clases 100% presenciales · Inscripción online o en el instituto',fecha:'',inscripciones:'',horario:'',duracion:'',precio:''};
+var CK='inasep_ultimos_datos',cache=null;try{cache=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
 firebase.initializeApp({apiKey:"AIzaSyDKolgHQDoTrZ5zDA_qkq4gGsdbVYam8V4",authDomain:"cursos-os10.firebaseapp.com",databaseURL:"https://cursos-os10-default-rtdb.firebaseio.com",projectId:"cursos-os10",storageBucket:"cursos-os10.firebasestorage.app",messagingSenderId:"119038299630",appId:"1:119038299630:web:a09a698d26fa7b445dd2ff"});
 var db=firebase.database(),auth=firebase.auth(),$=function(i){return document.getElementById(i)},live=null,dl=null,st=null,mode='open',done=false;
 var MES={enero:0,febrero:1,marzo:2,abril:3,mayo:4,junio:5,julio:6,agosto:7,septiembre:8,setiembre:8,octubre:9,noviembre:10,diciembre:11};
-function pf(s,end){if(!s)return null;s=String(s).toLowerCase();var h=end?[23,59,59]:[0,0,0],m;
+function pf(s,end,hh){if(!s)return null;s=String(s).toLowerCase();var h=end?[23,59,59]:[0,0,0],m;
+ if(end&&hh&&(m=String(hh).match(/(\d{1,2})\s*[:.h]\s*(\d{2})/))&&+m[1]<24&&+m[2]<60)h=[+m[1],+m[2],0];m=null;
  if(m=s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))return new Date(+m[1],m[2]-1,+m[3],h[0],h[1],h[2]);
  if(m=s.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/)){var y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1],h[0],h[1],h[2])}
  if((m=s.match(/(\d{1,2})(?:\s*(?:,|y|e|-|al|a)\s*\d{1,2})*\s*(?:de\s+)?([a-záéíóú]+)(?:\s*(?:de|del)?\s*(\d{4}))?/))&&MES.hasOwnProperty(m[2])){var n=new Date(),yy=m[3]?+m[3]:n.getFullYear(),d=new Date(yy,MES[m[2]],+m[1],h[0],h[1],h[2]);if(!m[3]&&d<n)d=new Date(yy+1,MES[m[2]],+m[1],h[0],h[1],h[2]);return d}
  return null}
+function cdays(t){var n=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)}
+function hh(d){var m=String(d.inscHora||'').match(/(\d{1,2})\s*[:.h]\s*(\d{2})/);return m&&+m[1]<24&&+m[2]<60?(m[1].length<2?'0':'')+m[1]+':'+m[2]:''}
 function msg(){var d=live||D,f=d.fecha&&d.fecha!=='Por confirmar'?' que comienza el '+d.fecha:'';
  return ((d.cupos!==null&&d.cupos!==undefined&&d.cupos!==''&&+d.cupos===0)||mode==='closed')?'Hola INASEP, quiero quedar en lista de espera para el próximo curso de Guardias de Seguridad. ¿Me avisan cuando abran inscripciones?':'Hola INASEP, quiero consultar por un cupo e inscribirme en el curso "'+(d.title||D.title)+'"'+f+'. ¿Me ayudan con los pasos?'}
 function links(){document.querySelectorAll('[data-wa]').forEach(function(a){a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg())});document.querySelectorAll('[data-map]').forEach(function(a){a.href=MAP})}
@@ -257,24 +283,24 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 var ret=false,bx=false;try{ret=localStorage.getItem('inasep_seen')==='1';localStorage.setItem('inasep_seen','1');bx=sessionStorage.getItem('inasep_bx')==='1'}catch(e){}
 $('backx').onclick=function(){bx=true;$('back').hidden=true;try{sessionStorage.setItem('inasep_bx','1')}catch(e){}};
 function render(d){
- var kn=d.cupos!==null&&d.cupos!==undefined&&d.cupos!=='',c=kn?Math.max(0,+d.cupos||0):0,t=+d.total||0;if(kn&&c>t)t=c;live=d;st=pf(d.fecha,false);dl=pf(d.inscripciones,true);
+ var kn=d.cupos!==null&&d.cupos!==undefined&&d.cupos!=='',c=kn?Math.max(0,+d.cupos||0):0,t=+d.total||0;if(kn&&c>t)t=c;live=d;st=pf(d.fecha,false);dl=pf(d.inscripciones,true,d.inscHora);
  var z=kn&&c===0,cr=kn&&c>0&&c<=3,lo=kn&&c>3&&c<=10,mi=kn&&c>10&&c<=20;
  $('title').textContent=d.title||D.title;$('sub').textContent=d.sub||D.sub;
- $('fecha').textContent=d.fecha||D.fecha;
- var dfx=dl?Math.ceil((dl-new Date())/864e5):null,ik='';
- if(dl){$('insc').textContent=d.inscripciones;$('inscs').textContent=dfx<0?'Inscripciones cerradas':dfx===0?'Último día: cierran hoy':dfx===1?'Queda 1 día':'Quedan '+dfx+' días';ik=dfx<0?'done':dfx<=3?'crit':dfx<=10?'warn':''}
- else if(d.inscripciones){$('insc').textContent=d.inscripciones;$('inscs').textContent='Fecha límite'}
+ $('fecha').textContent=d.fecha||'—';
+ var H=hh(d),dfx=dl?(dl<=new Date()?-1:cdays(dl)):null,ik='',hx=H?' · hasta las '+H+' hrs':'';
+ if(dl){$('insc').textContent=d.inscripciones+(H?' · '+H+' hrs':'');$('inscs').textContent=dfx<0?'Inscripciones cerradas':dfx===0?'Cierran hoy a las '+(H||'23:59')+' hrs':dfx===1?'Queda 1 día'+hx:'Quedan '+dfx+' días'+hx;ik=dfx<0?'done':dfx<=3?'crit':dfx<=10?'warn':''}
+ else if(d.inscripciones){$('insc').textContent=d.inscripciones+(H?' · '+H+' hrs':'');$('inscs').textContent='Fecha límite'}
  else{$('insc').textContent='Hasta agotar cupos';$('inscs').textContent=z?'Cupos completos':'Sin fecha de cierre aún'}
  $('dead').className='fact dead '+ik;
- if(ret&&!bx){var bk=(dl&&dfx<0)||z;$('backt').textContent=bk?'Los cupos de este curso están completos. Escríbenos y te avisamos del próximo.':(kn?'Tu cupo sigue disponible: '+(c===1?'queda 1 cupo':'quedan '+c+' cupos'):'Aún estás a tiempo de consultar tu cupo')+(d.inscripciones?' · inscripciones hasta '+d.inscripciones:'')+'.';$('bkc').textContent=bk?'Quedar en lista':'Retomar mi inscripción';$('back').hidden=false}
- $('precio').textContent=d.precio||D.precio;$('duracion').textContent=d.duracion||D.duracion;
- $('horario').textContent=String(d.horario||D.horario).split('/').map(function(s){return s.trim()}).filter(Boolean).join('  ·  ');
+ if(ret&&!bx){var bk=(dl&&dfx<0)||z;$('backt').textContent=bk?'Los cupos de este curso están completos. Escríbenos y te avisamos del próximo.':(kn?'Tu cupo sigue disponible: '+(c===1?'queda 1 cupo':'quedan '+c+' cupos'):'Aún estás a tiempo de consultar tu cupo')+(d.inscripciones?' · inscripciones hasta '+d.inscripciones+(H?' a las '+H+' hrs':''):'')+'.';$('bkc').textContent=bk?'Quedar en lista':'Retomar mi inscripción';$('back').hidden=false}
+ $('precio').textContent=d.precio||'—';$('duracion').textContent=d.duracion||'—';
+ $('horario').textContent=String(d.horario||'—').split('/').map(function(s){return s.trim()}).filter(Boolean).join('  ·  ');
  $('num').textContent=kn?c:'—';$('fill').style.width=(kn&&t?Math.min(100,c/t*100):0)+'%';$('mpct').textContent=kn&&t?c+' de '+t:'';
  $('seat').className='seat '+(!kn?'s-unk':z?'s-done':cr?'s-crit':lo?'s-low':mi?'s-mid':'s-high');
  $('tag').textContent=!kn?'Consulta tu cupo':z?'Sin cupos':cr?'Casi sin cupos':lo?'Últimos cupos':mi?'Se están completando':'Cupos abiertos';
  $('msub').textContent=!kn?'Confirma la disponibilidad por WhatsApp':z?'Escríbenos y te dejamos en lista de espera':cr?(c===1?'Queda 1 solo cupo':'Quedan solo '+c+' cupos'):(t>c?(t-c)+' ya aseguraron su lugar':'Todos los cupos disponibles');
  var ch=$('chip'),txt='✓ Inscripciones abiertas',cl='chip';mode='open';
- if(dl){var df=Math.ceil((dl-new Date())/864e5);if(df<0){mode='closed';cl+=' done';txt='Inscripciones cerradas'}else if(z){cl+=' done';txt='Cupos completos'}else if(df<=3){cl+=' crit';txt=df===0?'⚠ Cierran hoy':'⚠ Cierran en '+df+(df===1?' día':' días')}else if(df<=10){cl+=' warn';txt='Cierran en '+df+' días'}}else if(z){cl+=' done';txt='Cupos completos'}
+ if(dl){var df=dfx;if(df<0){mode='closed';cl+=' done';txt='Inscripciones cerradas'}else if(z){cl+=' done';txt='Cupos completos'}else if(df<=3){cl+=' crit';txt=df===0?'⚠ Cierran hoy'+(H?' a las '+H:''):'⚠ Cierran en '+df+(df===1?' día':' días')}else if(df<=10){cl+=' warn';txt='Cierran en '+df+' días'}}else if(z){cl+=' done';txt='Cupos completos'}
  ch.className=cl;ch.textContent=txt;
  var closed=mode==='closed'||z,lab=closed?'Avísame del próximo curso':cr?'¡Inscribirme ahora!':lo?'Inscribirme y asegurar cupo':'Consultar cupo';
  $('ctal').textContent=lab;$('stc').textContent=closed?'Lista de espera':'Consultar';
@@ -283,7 +309,7 @@ function render(d){
  document.documentElement.style.setProperty('--tone',!kn?'var(--gold)':z?'var(--tx2)':(cr||lo)?'var(--red)':mi?'var(--amb)':'var(--g2)');
  $('ts').textContent=d.ts?'Actualizado: '+d.ts:'Datos en tiempo real';
  document.querySelectorAll('.skel').forEach(function(e){e.classList.remove('skel')});links();tick();done=true}
-function tick(){var n=new Date(),t=null,l='';if(dl&&dl>n){t=dl;l='Las inscripciones cierran en'}else if(st&&st>n){t=st;l='El curso comienza en'}
+function tick(){var n=new Date(),t=null,l='';if(live&&dl&&dl<=n&&mode!=='closed'){render(live);return}if(dl&&dl>n){t=dl;l='Las inscripciones cierran'+(hh(live||{})?' a las '+hh(live)+' hrs, en':' en')}else if(st&&st>n){t=st;l='El curso comienza en'}
  if(!t){$('cd').hidden=true;return}var s=Math.floor((t-n)/1000),d=Math.floor(s/86400);s-=d*86400;var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;
  function p(x){return(x<10?'0':'')+x}$('cdd').textContent=p(d);$('cdh').textContent=p(h);$('cdm').textContent=p(m);$('cds').textContent=p(s);$('cdl').textContent=l;$('cd').hidden=false}
 setInterval(tick,1000);
@@ -293,19 +319,28 @@ function hrs(){try{var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/S
 hrs();setInterval(hrs,60000);
 var user=null,dirty=false,loaded=false,saved={};
 function fill(){var d=saved||{};function v(x){return x===null||x===undefined?'':x}
- $('e-cupos').value=v(d.cupos);$('e-total').value=v(d.total);$('e-title').value=v(d.title);$('e-sub').value=v(d.sub);$('e-fecha').value=v(d.fecha);$('e-insc').value=v(d.inscripciones);$('e-horario').value=v(d.horario);$('e-duracion').value=v(d.duracion);$('e-precio').value=v(d.precio);dirty=false}
+ $('e-cupos').value=v(d.cupos);$('e-total').value=v(d.total);$('e-title').value=v(d.title);$('e-sub').value=v(d.sub);$('e-fecha').value=v(d.fecha);$('e-insc').value=v(d.inscripciones);$('e-hora').value=v(d.inscHora);$('e-horario').value=v(d.horario);$('e-duracion').value=v(d.duracion);$('e-precio').value=v(d.precio);dirty=false}
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#edit'))dirty=true});
-db.ref('curso_actual').on('value',function(s){loaded=true;saved=s.val()||{};render(Object.assign({},D,saved));if(user&&!dirty)fill()},function(){render(Object.assign({},D))});
-setTimeout(function(){if(!done)render(Object.assign({},D))},4500);
+if(cache)render(Object.assign({},D,cache));
+db.ref('curso_actual').on('value',function(s){loaded=true;saved=s.val()||{};try{localStorage.setItem(CK,JSON.stringify(saved))}catch(e){}render(Object.assign({},D,saved));if(user&&!dirty)fill()},function(){if(!done)render(Object.assign({},D,cache||{}))});
+setTimeout(function(){if(!done)render(Object.assign({},D,cache||{}))},4500);
 (function(){var b=$('sticky'),c=$('cta');if(!('IntersectionObserver' in window)){b.classList.add('show');return}
  new IntersectionObserver(function(e){var s=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;b.classList.toggle('show',s);$('stc').tabIndex=s?0:-1}).observe(c)})();
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
 function login(){$('aerr').textContent='';auth.signInWithEmailAndPassword($('ae').value.trim(),$('ap').value).catch(function(){$('aerr').textContent='Credenciales incorrectas.'})}
 auth.onAuthStateChanged(function(u){user=u;$('lock').hidden=!!u;$('edit').hidden=!u;if(u&&loaded)fill()});
-function save(){if(!loaded){toast('Aún cargando los datos, espera un momento');return}
- var cu=$('e-cupos').value.trim(),to=$('e-total').value.trim();
- if(cu===''||!(parseInt(to,10)>=1)){toast('Completa cupos disponibles y total de cupos');return}
- db.ref('curso_actual').update({cupos:Math.max(0,parseInt(cu,10)||0),total:parseInt(to,10),title:$('e-title').value.trim(),sub:$('e-sub').value.trim(),fecha:$('e-fecha').value.trim(),inscripciones:$('e-insc').value.trim(),horario:$('e-horario').value.trim(),duracion:$('e-duracion').value.trim(),lugar:LUGAR,precio:$('e-precio').value.trim(),ts:new Date().toLocaleString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}).then(function(){dirty=false;toast('✓ Guardado y publicado')}).catch(function(e){toast(e&&e.code==='PERMISSION_DENIED'?'Sin permiso: vuelve a iniciar sesión':'Error al guardar')})}
+function save(){if(!loaded){toast('Aún cargando los datos guardados, espera un momento');return}
+ var f={cupos:'e-cupos',total:'e-total',title:'e-title',sub:'e-sub',fecha:'e-fecha',inscripciones:'e-insc',inscHora:'e-hora',horario:'e-horario',duracion:'e-duracion',precio:'e-precio'},u={},k,v;
+ for(k in f){v=$(f[k]).value.trim();if(v==='')continue;
+  if(v==='-'&&k!=='cupos'&&k!=='total'){if(saved[k]!==undefined&&saved[k]!==null&&saved[k]!=='')u[k]=null;continue}
+  if(k==='cupos')v=Math.max(0,parseInt(v,10)||0);else if(k==='total'){v=parseInt(v,10);if(!(v>=1))continue}
+  if(saved[k]!==v)u[k]=v}
+ var cu=u.cupos!==undefined?u.cupos:saved.cupos,tt=u.total!==undefined?u.total:saved.total;
+ if(cu===undefined||cu===null||cu===''||!(+tt>=1)){toast('Falta cupos disponibles y total de cupos');return}
+ if(!Object.keys(u).length){toast('No hay cambios nuevos que guardar');return}
+ u.lugar=LUGAR;u.ts=new Date().toLocaleString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+ db.ref('curso_actual').update(u).then(function(){dirty=false;toast('✓ Guardado: lo demás se mantuvo')}).catch(function(e){toast(e&&e.code==='PERMISSION_DENIED'?'Sin permiso: vuelve a iniciar sesión':'Error al guardar')})}
+function clearHora(){if(!loaded||!user)return;db.ref('curso_actual').update({inscHora:null}).then(function(){dirty=false;toast('✓ Hora quitada: cierra a las 23:59')}).catch(function(){toast('Error al guardar')})}
 (function(){var c=false;try{c=sessionStorage.getItem('inasep_v')==='1'}catch(e){}
  function show(n){n=+n||0;if(n>=50){var el=$('visit-num'),t0=null,to=n;function s(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('es-CL');if(p<1)requestAnimationFrame(s)}requestAnimationFrame(s);$('viewers').hidden=false}}
  if(c)db.ref('visitas').once('value',function(s){show(s.val())});
